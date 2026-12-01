@@ -154,7 +154,7 @@ export const Home = () => {
               </div>
               <div>
                 <h4 className="font-bebas text-3xl sm:text-4xl text-white tracking-wider leading-none">
-                  7+
+                  8+
                 </h4>
                 <p className="text-[11px] font-mono uppercase tracking-widest text-gray-400">
                   Projects Completed

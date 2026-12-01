@@ -109,6 +109,20 @@ export const Projects = () => {
       previewGradient: "from-sky-950/70 via-zinc-900 to-black",
       badge: "Dealership Management",
     },
+    {
+      id: "08",
+      title: "Udawalawe Safari Rentals",
+      category: "RENTAL BOOKING & ECO-TOURISM PLATFORM",
+      description:
+        "A modern rental platform for booking premium bicycles and three-wheelers in Udawalawe, helping visitors explore lake trails, teak forest paths, and national park borders with flexible hourly, daily, and weekly rates.",
+      tags: ["React", "Responsive UI", "Online Booking", "Eco Tourism"],
+      type: "fullstack",
+      links: {
+        live: "https://rentserviceudawalawa.vercel.app/",
+      },
+      previewGradient: "from-emerald-950/70 via-zinc-900 to-black",
+      badge: "Live Rental Platform",
+    },
   ];
 
   return (

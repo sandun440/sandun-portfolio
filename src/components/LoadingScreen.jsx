@@ -2,124 +2,151 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export const LoadingScreen = ({ onComplete }) => {
-  const [text, setText] = useState("");
+  const [progress, setProgress] = useState(0);
   const [isDone, setIsDone] = useState(false);
-  const [visibleLogs, setVisibleLogs] = useState([]);
 
-  const fullTextMobile = "< Welcome... />";
-  const fullTextDesktop = "< Welcome To My Portfolio... />";
-  const [currentFullText, setCurrentFullText] = useState(fullTextDesktop);
-
-  const logs = [
-    "> Initializing interface...",
-    "> Loading assets...",
-    "> Connecting to portfolio server...",
-    "> Running system checks...",
-    "> Launching environment...",
-    "> Done ✔️",
-  ];
-
-  // Detect device width
   useEffect(() => {
-    if (window.innerWidth <= 640) {
-      setCurrentFullText(fullTextMobile);
-    } else {
-      setCurrentFullText(fullTextDesktop);
-    }
-  }, []);
+    // Smooth progress counter from 0 to 100
+    const duration = 2200; // total duration in ms
+    const intervalTime = 20;
+    const step = 100 / (duration / intervalTime);
 
-  // Typing main text
-  useEffect(() => {
-    let index = 0;
-    const interval = setInterval(() => {
-      setText(currentFullText.substring(0, index));
-      index++;
-      if (index > currentFullText.length) {
-        clearInterval(interval);
-        // Start showing logs one by one
-        showLogsSequentially();
-      }
-    }, 90);
+    const timer = setInterval(() => {
+      setProgress((prev) => {
+        const next = prev + step + (Math.random() * 1.5 - 0.5);
+        if (next >= 100) {
+          clearInterval(timer);
+          setTimeout(() => {
+            setIsDone(true);
+            setTimeout(onComplete, 800);
+          }, 400);
+          return 100;
+        }
+        return next;
+      });
+    }, intervalTime);
 
-    return () => clearInterval(interval);
-  }, [currentFullText]);
+    return () => clearInterval(timer);
+  }, [onComplete]);
 
-  // Sequential logs
-  const showLogsSequentially = () => {
-    let i = 0;
-    const logInterval = setInterval(() => {
-      setVisibleLogs((prev) => [...prev, logs[i]]);
-      i++;
-      if (i === logs.length) {
-        clearInterval(logInterval);
-        // Wait before fade-out
-        setTimeout(() => {
-          setIsDone(true);
-          setTimeout(onComplete, 1000);
-        }, 1000);
-      }
-    }, 600);
+  // Dynamic phase label based on progress
+  const getPhaseText = () => {
+    if (progress < 25) return "INITIALIZING CREATIVE ENGINE";
+    if (progress < 60) return "CURATING SELECTED WORKS";
+    if (progress < 90) return "SCALING USER EXPERIENCES";
+    return "WELCOME TO MY PORTFOLIO";
   };
 
   return (
     <AnimatePresence>
       {!isDone && (
         <motion.div
-          key="loading"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1 }}
-          className="fixed inset-0 z-50 bg-[#030712] flex items-center justify-center overflow-hidden"
+          key="editorial-loader"
+          initial={{ y: 0 }}
+          exit={{ y: "-100%", opacity: 0.95 }}
+          transition={{ duration: 0.85, ease: [0.77, 0, 0.175, 1] }}
+          className="fixed inset-0 z-50 bg-[#070709] flex flex-col justify-between p-6 sm:p-10 md:p-14 select-none overflow-hidden"
         >
-          {/* Subtle scanlines */}
-          <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(0,255,255,0.05)_0px,rgba(0,255,255,0.05)_1px,transparent_1px,transparent_2px)] pointer-events-none" />
+          {/* Subtle Ambient Red Glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-red-600/15 rounded-full blur-[160px] pointer-events-none" />
 
-          {/* Blue glow overlay */}
-          <div className="absolute inset-0 bg-cyan-500/10 blur-3xl" />
+          {/* Faint Giant Background Watermark "PORTFOLIO" */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden opacity-[0.04]">
+            <span className="font-bebas text-[30vw] text-white tracking-widest font-black leading-none">
+              PORTFOLIO
+            </span>
+          </div>
 
-          {/* Terminal window */}
+          {/* TOP BAR: Editorial Header */}
           <motion.div
-            initial={{ scale: 0.95, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            className="relative border border-cyan-400/40 rounded-xl bg-[#0b132b]/60 backdrop-blur-md px-6 py-8 w-[90%] max-w-2xl shadow-[0_0_30px_#00ffff40] font-mono"
+            initial={{ opacity: 0, y: -15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="relative z-10 flex items-center justify-between text-xs font-mono uppercase tracking-widest text-gray-400 border-b border-white/5 pb-4"
           >
-            {/* Terminal header dots */}
-            <div className="flex gap-2 mb-4">
-              <div className="w-3 h-3 rounded-full bg-red-500"></div>
-              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
-              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+              <span className="font-bebas text-xl sm:text-2xl text-white tracking-wider">
+                SANDUN <span className="text-red-600">SAMEERA</span>
+              </span>
             </div>
 
-            {/* Typing main header */}
-            <div className="text-cyan-400 text-lg sm:text-2xl md:text-3xl font-semibold ">
-              {text}
-              <span className="animate-blink text-cyan-300 ml-1">|</span>
+            <div className="hidden sm:flex items-center gap-4 text-[11px] text-gray-400">
+              <span>EDITION &bull; 2026</span>
+              <span className="w-1 h-1 rounded-full bg-red-600" />
+              <span>FULL STACK DEVELOPER</span>
             </div>
 
-            {/* Neon progress bar */}
-            <div className="w-full h-2 mt-6 bg-cyan-900/40 rounded-full overflow-hidden">
+            <div className="text-red-500 font-mono text-[11px] font-bold">
+              ✦ LOADING
+            </div>
+          </motion.div>
+
+          {/* CENTER: Massive Minimalist Counter & Script Accent */}
+          <div className="relative z-10 my-auto flex flex-col items-center justify-center text-center">
+            {/* Cursive Accent */}
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="font-script text-2xl sm:text-3xl md:text-4xl text-gray-300 mb-2"
+            >
+              Turning ideas into powerful digital experiences
+            </motion.p>
+
+            {/* Giant Typographic Counter */}
+            <div className="flex items-baseline justify-center">
+              <motion.span
+                className="font-bebas text-8xl sm:text-9xl md:text-[12rem] lg:text-[14rem] font-black text-white leading-none tracking-tight"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5 }}
+              >
+                {Math.floor(progress).toString().padStart(2, "0")}
+              </motion.span>
+              <span className="font-bebas text-4xl sm:text-6xl md:text-8xl text-red-600 ml-2 font-black leading-none">
+                %
+              </span>
+            </div>
+
+            {/* Minimalist Razor Progress Line */}
+            <div className="w-56 sm:w-72 md:w-96 h-[2px] bg-white/10 rounded-full mt-4 sm:mt-6 overflow-hidden relative">
               <motion.div
-                className="h-full bg-gradient-to-r from-cyan-400 to-blue-500 shadow-[0_0_15px_#00ffff]"
-                initial={{ width: "0%" }}
-                animate={{ width: "100%" }}
-                transition={{ duration: 2, ease: "easeInOut" }}
+                className="h-full bg-gradient-to-r from-red-700 via-red-500 to-red-600 shadow-[0_0_15px_rgba(220,38,38,0.9)]"
+                style={{ width: `${progress}%` }}
+                transition={{ ease: "easeOut" }}
               />
             </div>
 
-            {/* Sequential logs */}
-            <div className="mt-6 text-cyan-300/80 text-sm sm:text-base leading-relaxed">
-              {visibleLogs.map((log, idx) => (
-                <motion.p
-                  key={idx}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="font-light drop-shadow-[0_0_4px_#00ffff]"
-                >
-                  {log}
-                </motion.p>
-              ))}
+            {/* Dynamic Status Text */}
+            <motion.div
+              key={getPhaseText()}
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-4 sm:mt-5 text-[10px] sm:text-xs font-mono uppercase tracking-[0.25em] text-red-400 font-semibold"
+            >
+              {getPhaseText()}
+            </motion.div>
+          </div>
+
+          {/* BOTTOM BAR: Editorial Footer */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="relative z-10 flex items-center justify-between text-[10px] sm:text-xs font-mono uppercase tracking-widest text-gray-500 border-t border-white/5 pt-4"
+          >
+            <div>
+              <span>SRI LANKA</span>
+            </div>
+
+            <div className="flex items-center gap-2 text-gray-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+              <span className="text-gray-300">AVAILABLE FOR FREELANCE & HIRE</span>
+            </div>
+
+            <div className="hidden sm:block">
+              <span>&copy; {new Date().getFullYear()}</span>
             </div>
           </motion.div>
         </motion.div>
@@ -127,3 +154,5 @@ export const LoadingScreen = ({ onComplete }) => {
     </AnimatePresence>
   );
 };
+
+export default LoadingScreen;

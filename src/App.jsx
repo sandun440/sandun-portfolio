@@ -3,13 +3,12 @@ import { LoadingScreen } from "./components/LoadingScreen";
 import { Navbar } from "./components/Navbar";
 import { MobileMenu } from "./components/MobileMenu";
 import { Home } from "./components/sections/Home";
-import { About } from "./components/sections/About";
 import { Projects } from "./components/sections/Projects";
-import "./index.css";
+import { About } from "./components/sections/About";
 import { Contact } from "./components/sections/Contact";
 import { Footer } from "./components/sections/footer";
-import backgroundImage from "/background.jpg"; 
-import { Toaster } from 'react-hot-toast';
+import "./index.css";
+import { Toaster } from "react-hot-toast";
 
 function App() {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -18,29 +17,35 @@ function App() {
   return (
     <>
       {!isLoaded && <LoadingScreen onComplete={() => setIsLoaded(true)} />}
+
       <div
-        className={`modern-shell min-h-screen transition-opacity duration-700 ${
+        className={`min-h-screen transition-opacity duration-700 ${
           isLoaded ? "opacity-100" : "opacity-0"
-        } bg-black text-gray-100 relative`}
-        style={{
-          backgroundImage: `url(${backgroundImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundAttachment: 'fixed'
-        }}
+        } bg-[#070709] text-gray-100 relative overflow-x-hidden`}
       >
-        <Toaster position="top-right" reverseOrder={false} />
-        {/* Dark overlay for better text readability */}
-        <div className="absolute inset-0 bg-black/70 z-0"></div>
-        
-        <div className="relative z-10">
+        <Toaster
+          position="bottom-right"
+          toastOptions={{
+            style: {
+              background: "#14131a",
+              color: "#fff",
+              border: "1px solid rgba(220, 38, 38, 0.4)",
+            },
+          }}
+        />
+
+        <div className="relative z-10 flex flex-col min-h-screen">
           <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
           <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-          <Home />
-          <About />
-          <Projects />
-          <Contact />
-          <Footer/>
+
+          <main className="flex-grow">
+            <Home />
+            <Projects />
+            <About />
+            <Contact />
+          </main>
+
+          <Footer />
         </div>
       </div>
     </>

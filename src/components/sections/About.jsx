@@ -1,158 +1,238 @@
-import { useState } from "react";
-import { RevealOnScroll } from "../RevealOnScroll";
-import CountUp from "react-countup";
-import AboutPic from "../../assets/aboutPic.jpg";
-import { FaLightbulb, FaClock, FaEye, FaUsers, FaArrowsAlt } from "react-icons/fa";
-import { Education } from "./Education";
+import React from "react";
+import { 
+  FaGraduationCap, 
+  FaCertificate, 
+  FaSearch, 
+  FaLightbulb, 
+  FaPencilAlt, 
+  FaCode, 
+  FaPaperPlane,
+  FaExternalLinkAlt
+} from "react-icons/fa";
 
 export const About = () => {
-  const [activeTab, setActiveTab] = useState("frontend");
-
-  const frontendSkills = [
-    { name: "HTML", desc: "Semantic and accessible HTML5 markup", proficiency: 95 },
-    { name: "CSS", desc: "Flexbox, Grid, animations, responsive design", proficiency: 90 },
-    { name: "JavaScript", desc: "ES6+, async programming, DOM manipulation", proficiency: 95 },
-    { name: "React", desc: "Experienced with React hooks, context, and router", proficiency: 90 },
-    { name: "Next.js", desc: "SSR & static generation with Next.js", proficiency: 85 },
-    { name: "TailwindCSS", desc: "Utility-first CSS for rapid UI design", proficiency: 80 },
+  const educationList = [
+    {
+      title: "B.Sc. (Hons) in Software Engineering",
+      institution: "The Open University of Sri Lanka - Nawala",
+      period: "2023 – Present",
+      status: "Undergraduate",
+    },
+    {
+      title: "Full-Stack Web Development (MERN)",
+      institution: "SKYREK Academy",
+      period: "2023 – 2024",
+      status: "Certified",
+      verifyUrl: "https://certificate.skyrek.com/certifcates/completion/z2do8ktmAlAb",
+    },
+    {
+      title: "Frontend Web Development",
+      institution: "Faculty of IT, University of Moratuwa",
+      period: "2026",
+      status: "Completed",
+      verifyUrl: "https://open.uom.lk/lms/mod/customcert/verify_certificate.php",
+    },
+    {
+      title: "Web Design for Beginners",
+      institution: "Faculty of IT, University of Moratuwa",
+      period: "2024",
+      status: "Completed",
+      verifyUrl: "https://open.uom.lk/lms/mod/customcert/verify_certificate.php",
+    },
   ];
 
-  const backendSkills = [
-    { name: "Node.js", desc: "Server-side JavaScript runtime environment", proficiency: 85 },
-    { name: "Express.js", desc: "Node.js web framework", proficiency: 80 },
-    { name: "MongoDB", desc: "NoSQL database management", proficiency: 75 },
-    { name: "Python", desc: "Python scripting and backend frameworks", proficiency: 80 },
-    { name: "PHP", desc: "Backend scripting & web development", proficiency: 70 },
+  const skillChips = [
+    "REACT",
+    "NEXT.JS",
+    "NODE.JS",
+    "EXPRESS.JS",
+    "MONGODB",
+    "TAILWIND CSS",
+    "JAVASCRIPT (ES6+)",
+    "HTML5 / CSS3",
+    "PYTHON",
+    "PHP",
+    "REST APIS",
+    "GIT & GITHUB",
+    "VITE",
+    "RESPONSIVE UI/UX",
   ];
 
-  const softSkills = [
-    { name: "Problem-solving mindset", icon: <FaLightbulb /> },
-    { name: "Time management", icon: <FaClock /> },
-    { name: "Attention to detail", icon: <FaEye /> },
-    { name: "Collaborative team player", icon: <FaUsers /> },
-    { name: "Adaptability", icon: <FaArrowsAlt /> },
-  ];
-
-  const achievements = [
-    { label: "Projects Completed", count: 2 },
-    { label: "Certifications", count: 2 },
+  const workProcessSteps = [
+    {
+      step: "01",
+      icon: <FaSearch className="text-xs text-red-500" />,
+      title: "DISCOVER",
+      desc: "Understanding project goals, client vision, user audience, and technical scope.",
+    },
+    {
+      step: "02",
+      icon: <FaLightbulb className="text-xs text-red-500" />,
+      title: "IDEATE",
+      desc: "Planning system architecture, database modeling, and interactive wireframing.",
+    },
+    {
+      step: "03",
+      icon: <FaPencilAlt className="text-xs text-red-500" />,
+      title: "DESIGN",
+      desc: "Crafting modern, accessible, and high-impact UI with focus on seamless experience.",
+    },
+    {
+      step: "04",
+      icon: <FaCode className="text-xs text-red-500" />,
+      title: "DEVELOP",
+      desc: "Building fast, scalable, and responsive frontend interfaces with secure backend APIs.",
+    },
+    {
+      step: "05",
+      icon: <FaPaperPlane className="text-xs text-red-500" />,
+      title: "DELIVER",
+      desc: "Comprehensive testing, speed optimization, and deployment with ongoing support.",
+    },
   ];
 
   return (
-    <section
-      id="about"
-      className="min-h-screen flex flex-col items-center justify-center py-16 md:py-20 bg-gradient-to-b text-white px-4 sm:px-6 lg:px-8"
-    >
-      <RevealOnScroll>
-        {/* Profile Photo */}
-        <div className="mb-10 sm:mb-12">
-          <div className="mx-auto w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden shadow-lg transition-transform hover:scale-105 cursor-pointer">
-            <img src={AboutPic} alt="Profile" className="object-cover w-full h-full" />
-          </div>
-        </div>
+    <section id="education-process" className="py-20 sm:py-28 bg-[#070709] border-t border-white/5 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        {/* 3-COLUMN EDITORIAL GRID MATCHING REFERENCE IMAGE */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          
+          {/* COLUMN 1: EDUCATION & SKILLS (4 Cols) */}
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-10">
+            <div>
+              <h2 className="font-bebas text-3xl sm:text-4xl text-white tracking-wider uppercase mb-6 flex items-center gap-3">
+                <span>EDUCATION & SKILLS</span>
+              </h2>
 
-        {/* Title */}
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-center mb-8 sm:mb-10 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-          About Me
-        </h2>
+              {/* Sub-header: EDUCATION */}
+              <div className="mb-6">
+                <span className="text-red-500 font-mono text-xs font-bold uppercase tracking-widest block mb-4">
+                  EDUCATION & CERTIFICATIONS
+                </span>
 
-        {/* About Text */}
-        <p className="max-w-2xl text-center text-gray-300 text-base sm:text-lg mb-10 sm:mb-12 px-2 sm:px-4 leading-relaxed">
-          I’m a passionate software engineer focused on building scalable web applications and crafting beautiful user experiences with clean code.
-        </p>
-
-        {/* Tabs for Skills */}
-        <div className="flex justify-center space-x-4 sm:space-x-6 mb-8 flex-wrap">
-          <button
-            onClick={() => setActiveTab("softskill")}
-            className={`px-4 sm:px-6 py-2 rounded-full font-semibold transition ${
-              activeTab === "softskill"
-                ? "bg-teal-500 text-white shadow-lg"
-                : "bg-teal-500/20 text-teal-300 hover:bg-teal-500/40"
-            }`}
-          >
-            Soft Skills
-          </button>
-          <button
-            onClick={() => setActiveTab("frontend")}
-            className={`px-4 sm:px-6 py-2 rounded-full font-semibold transition ${
-              activeTab === "frontend"
-                ? "bg-blue-500 text-white shadow-lg"
-                : "bg-blue-500/20 text-blue-300 hover:bg-blue-500/40"
-            }`}
-          >
-            Frontend
-          </button>
-          <button
-            onClick={() => setActiveTab("backend")}
-            className={`px-4 sm:px-6 py-2 rounded-full font-semibold transition ${
-              activeTab === "backend"
-                ? "bg-cyan-500 text-white shadow-lg"
-                : "bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/40"
-            }`}
-          >
-            Backend
-          </button>
-        </div>
-
-        {/* Skills List */}
-        <div className="max-w-3xl w-full px-2">
-          {activeTab === "softskill" ? (
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {softSkills.map((skill, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-center gap-3 px-5 py-3 bg-gradient-to-r from-green-400 to-teal-500 rounded-lg shadow-lg hover:scale-105 transform transition-all duration-300 cursor-default"
-                >
-                  <span className="text-white text-xl">{skill.icon}</span>
-                  <span className="text-white font-semibold">{skill.name}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            (activeTab === "frontend" ? frontendSkills : backendSkills).map(
-              ({ name, desc, proficiency }, index) => (
-                <div key={index} className="mb-6 group relative">
-                  <div className="flex justify-between mb-1 text-sm font-semibold text-gray-200 cursor-pointer">
-                    <span>{name}</span>
-                    <span>{proficiency}%</span>
-                  </div>
-                  <div className="w-full bg-gray-700 rounded-full h-3">
+                <div className="space-y-4">
+                  {educationList.map((item, idx) => (
                     <div
-                      className={`bg-gradient-to-r ${
-                        activeTab === "frontend"
-                          ? "from-blue-400 to-blue-600"
-                          : "from-cyan-400 to-cyan-600"
-                      } h-3 rounded-full transition-all duration-700 ease-out`}
-                      style={{ width: `${proficiency}%` }}
-                    />
+                      key={idx}
+                      className="p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-red-500/30 transition-all group"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <h4 className="text-white text-sm font-semibold group-hover:text-red-400 transition-colors font-space">
+                          {item.title}
+                        </h4>
+                        <span className="text-[10px] font-mono text-gray-400 whitespace-nowrap">
+                          {item.period}
+                        </span>
+                      </div>
+                      <p className="text-xs text-gray-400 mt-1 font-space">
+                        {item.institution}
+                      </p>
+
+                      {item.verifyUrl && (
+                        <a
+                          href={item.verifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-mono text-red-400/80 hover:text-red-400 mt-2 transition-colors"
+                        >
+                          <span>Verify Certificate</span>
+                          <FaExternalLinkAlt className="text-[9px]" />
+                        </a>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Sub-header: SKILLS CHIPS */}
+              <div>
+                <span className="text-red-500 font-mono text-xs font-bold uppercase tracking-widest block mb-4">
+                  TECHNICAL SKILLS
+                </span>
+
+                <div className="flex flex-wrap gap-2">
+                  {skillChips.map((skill, idx) => (
+                    <div
+                      key={idx}
+                      className="px-3 py-1.5 rounded-lg bg-[#0e0d12] border border-white/10 hover:border-red-500/50 hover:bg-red-950/20 text-gray-300 hover:text-white text-xs font-mono tracking-wider uppercase transition-all duration-300"
+                    >
+                      {skill}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* COLUMN 2: WORK PROCESS (4 Cols) */}
+          <div className="lg:col-span-4 flex flex-col justify-start">
+            <h2 className="font-bebas text-3xl sm:text-4xl text-white tracking-wider uppercase mb-6">
+              WORK PROCESS
+            </h2>
+
+            {/* Vertical Stepper Timeline */}
+            <div className="relative pl-8 space-y-6 sm:space-y-8 before:absolute before:left-[15px] before:top-3 before:bottom-3 before:w-[1px] before:bg-gradient-to-b before:from-red-600 before:via-red-800 before:to-transparent">
+              {workProcessSteps.map((stepItem, idx) => (
+                <div key={idx} className="relative group">
+                  {/* Step Marker Badge */}
+                  <div className="absolute -left-[31px] top-0 w-8 h-8 rounded-full bg-[#0d0c11] border border-red-500/60 group-hover:border-red-500 flex items-center justify-center shadow-[0_0_12px_rgba(220,38,38,0.3)] transition-all">
+                    {stepItem.icon}
                   </div>
-                  <div className="absolute left-1/2 -bottom-8 w-max px-3 py-1 text-xs text-white bg-black bg-opacity-75 rounded opacity-0 group-hover:opacity-100 pointer-events-none transform -translate-x-1/2 transition-opacity">
-                    {desc}
+
+                  {/* Step Content */}
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xs font-bold text-red-500">
+                        {stepItem.step}
+                      </span>
+                      <h4 className="font-bebas text-xl text-white tracking-wide uppercase group-hover:text-red-400 transition-colors">
+                        {stepItem.title}
+                      </h4>
+                    </div>
+                    <p className="text-xs sm:text-sm text-gray-400 mt-1 font-space leading-relaxed">
+                      {stepItem.desc}
+                    </p>
                   </div>
                 </div>
-              )
-            )
-          )}
-        </div>
-
-        {/* Achievements */}
-        <div className="flex flex-col sm:flex-row justify-center items-center sm:space-x-12 space-y-8 sm:space-y-0 mt-14 max-w-4xl w-full px-4">
-          {achievements.map(({ label, count }, idx) => (
-            <div key={idx} className="text-center">
-              <CountUp
-                end={count}
-                duration={2}
-                className="text-4xl sm:text-5xl font-bold text-gradient bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500"
-              />
-              <p className="mt-2 text-gray-300 font-medium">{label}</p>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* Education Timeline */}
-        <Education />
-      </RevealOnScroll>
+          {/* COLUMN 3: DEEP CRIMSON QUOTE & COLLABORATION CARD (3 Cols) */}
+          <div className="lg:col-span-3 flex flex-col">
+            <div className="h-full bg-gradient-to-b from-[#7f1d1d] via-[#551313] to-[#250808] border border-red-500/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-[0_15px_40px_rgba(220,38,38,0.25)] relative overflow-hidden">
+              {/* Subtle background glow & grain */}
+              <div className="absolute -top-10 -right-10 w-40 h-40 bg-red-500/20 rounded-full blur-3xl pointer-events-none" />
+
+              {/* Big Quote Symbol */}
+              <div>
+                <span className="font-serif text-6xl sm:text-7xl text-red-300/80 leading-none select-none">
+                  “
+                </span>
+                <p className="text-white text-base sm:text-lg font-space font-medium leading-relaxed mt-2">
+                  Good software is not just how it looks, but how reliably, securely, and smoothly it works.
+                </p>
+              </div>
+
+              {/* Handwritten Signature & Bottom Note */}
+              <div className="mt-10 pt-6 border-t border-red-400/20">
+                <p className="font-script text-4xl sm:text-5xl text-red-100 tracking-wide">
+                  Sandun
+                </p>
+                <div className="mt-4 flex items-center justify-between">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-red-200/80">
+                    LET'S CREATE SOMETHING GREAT TOGETHER.
+                  </span>
+                  <span className="text-red-300 font-bold text-sm">✦</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </section>
   );
 };
+
+export default About;

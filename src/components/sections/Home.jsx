@@ -164,22 +164,22 @@ export const Home = () => {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center relative px-4 sm:px-6 md:px-10 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden"
+      className="modern-hero min-h-screen flex items-center justify-center relative px-4 sm:px-6 md:px-10 overflow-hidden"
     >
       {/* Background */}
       <CursorNetwork />
 
       {/* CONTENT */}
-      <div className="relative z-10 max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-20">
+      <div className="relative z-10 max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-20 pt-20">
         {/* IMAGE */}
         <div className="relative group">
           <div
-            className="w-72 h-72 sm:w-96 sm:h-96 md:w-[480px] md:h-[480px] rounded-full overflow-hidden cursor-pointer"
+            className="modern-avatar w-72 h-72 sm:w-96 sm:h-96 md:w-[420px] md:h-[420px] rounded-full overflow-hidden cursor-pointer"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
-            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-400 animate-spin-slow opacity-75" />
-            <div className="absolute inset-1 rounded-full bg-slate-900" />
+            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-300 via-blue-500 to-violet-500 animate-spin-slow opacity-90" />
+            <div className="absolute inset-1 rounded-full bg-[#07111f]" />
             <img
               src={profilePic}
               alt="Sandun Sameera"
@@ -192,18 +192,19 @@ export const Home = () => {
 
         {/* TEXT */}
         <div className="text-center md:text-left max-w-xl">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
-            <span className="text-blue-400">Hi, I'm</span>
+          <p className="eyebrow mb-4">SOFTWARE ENGINEER · BUILDER · CREATIVE</p>
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 tracking-tight">
+            <span className="text-white">Hi, I&apos;m</span>
             <br />
-            <span className="text-white">Sandun Sameera</span>
+            <span className="text-gradient">Sandun Sameera</span>
           </h1>
 
-          <div className="h-8 mb-6 text-blue-400 text-xl font-semibold">
+          <div className="h-8 mb-6 text-cyan-300 text-xl font-semibold">
             {displayedText}
             <span className="animate-pulse ml-1">|</span>
           </div>
 
-          <p className="text-gray-400 mb-8">
+          <p className="hero-copy text-gray-400 mb-8">
             Software Engineering student at{" "}
             <span className="text-blue-400">
               The Open University of Sri Lanka
@@ -214,13 +215,13 @@ export const Home = () => {
           <div className="flex justify-center md:justify-start gap-4 mb-8">
             <a
               href="#projects"
-              className="bg-blue-500 hover:bg-blue-600 px-6 py-3 rounded-lg text-white transition"
+              className="button-primary px-6 py-3 rounded-lg text-white transition"
             >
               View Projects
             </a>
             <a
               href="#contact"
-              className="border border-blue-400 px-6 py-3 rounded-lg text-blue-400 hover:bg-blue-500/10 transition"
+              className="button-secondary px-6 py-3 rounded-lg text-cyan-200 transition"
             >
               Contact Me
             </a>

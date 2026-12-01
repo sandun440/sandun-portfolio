@@ -38,7 +38,7 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
       </div>
 
       <nav
-        className={`fixed top-0 w-full z-40 transition-all duration-500 ${
+        className={`modern-nav fixed top-0 w-full z-40 transition-all duration-500 ${
           scrolled
             ? "bg-[rgba(15,15,25,0.85)] backdrop-blur-xl border-b border-white/20 shadow-2xl"
             : "bg-[rgba(10,10,15,0.7)] backdrop-blur-lg border-b border-white/10 shadow-lg"
